@@ -1,0 +1,656 @@
+<title>산바람연구소</title>
+<style>
+  :root{
+    --cream:#f3e8cd;
+    --cream-deep:#e9d9ae;
+    --wood:#5c3a21;
+    --wood-deep:#3e2714;
+    --wood-light:#8b5e34;
+    --gold:#c9971d;
+    --gold-bright:#e8b923;
+    --forest:#2e4d34;
+    --forest-light:#5b8c5a;
+    --terracotta:#b6472f;
+    --ink:#3b2a1a;
+    --ink-soft:#5a4630;
+    --paper:#fbf3de;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:
+      repeating-linear-gradient(135deg, var(--cream) 0px, var(--cream) 26px, var(--cream-deep) 26px, var(--cream-deep) 28px);
+    color:var(--ink);
+    font-family:"Dotum","Gulim","돋움","맑은 고딕",sans-serif;
+    line-height:1.7;
+    padding:18px 12px 60px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important;}
+  }
+
+  .wrap{
+    max-width:900px;
+    margin:0 auto;
+    background:var(--paper);
+    border:6px double var(--gold);
+    outline:2px solid var(--wood-deep);
+    outline-offset:-14px;
+    box-shadow:0 6px 30px rgba(59,42,26,0.35);
+    position:relative;
+  }
+
+  /* ---------- marquee ticker ---------- */
+  .ticker-bar{
+    background:var(--wood-deep);
+    color:var(--gold-bright);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:6px 0;
+    font-family:"Batang","Gungsuh","궁서",serif;
+    font-size:14px;
+    border-bottom:3px solid var(--gold);
+  }
+  .ticker-track{
+    display:inline-block;
+    padding-left:100%;
+    animation:ticker 26s linear infinite;
+  }
+  @keyframes ticker{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-100%);}
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:relative;
+    padding:34px 20px 30px;
+    text-align:center;
+    background:
+      repeating-linear-gradient(90deg, var(--wood) 0px, var(--wood-light) 3px, var(--wood) 7px),
+      linear-gradient(var(--wood), var(--wood-deep));
+    border-bottom:6px double var(--gold);
+    overflow:hidden;
+  }
+  .ornament{
+    position:absolute;
+    font-size:26px;
+    animation:spin 9s linear infinite;
+    filter:drop-shadow(0 0 2px rgba(0,0,0,0.5));
+  }
+  .ornament.tl{top:10px;left:14px;}
+  .ornament.tr{top:10px;right:14px;animation-direction:reverse;}
+  .ornament.bl{bottom:8px;left:22px;font-size:20px;animation-duration:12s;}
+  .ornament.br{bottom:8px;right:22px;font-size:20px;animation-duration:12s;animation-direction:reverse;}
+  @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+  .site-title{
+    margin:8px 0 4px;
+    font-family:"Batang","Gungsuh","궁서",serif;
+    font-weight:700;
+    font-size:clamp(26px,5vw,42px);
+    text-shadow:2px 2px 0 rgba(0,0,0,0.45);
+    letter-spacing:1px;
+  }
+  .rainbow span{display:inline-block;}
+  .blink{animation:blink 1.1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0.15;}}
+
+  .subtitle{
+    color:var(--paper);
+    font-size:15px;
+    margin-top:6px;
+    opacity:0.92;
+  }
+  .subtitle b{color:var(--gold-bright);}
+
+  nav.catmenu{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:0;
+    background:var(--forest);
+    border-bottom:4px solid var(--wood-deep);
+  }
+  nav.catmenu a{
+    color:var(--paper);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:bold;
+    padding:9px 16px;
+    border-right:1px dashed rgba(255,255,255,0.35);
+    white-space:nowrap;
+  }
+  nav.catmenu a:last-child{border-right:none;}
+  nav.catmenu a:hover, nav.catmenu a:focus-visible{background:var(--forest-light);outline:none;}
+
+  /* ---------- sections ---------- */
+  section{
+    padding:26px 22px;
+    border-bottom:2px dashed var(--wood-light);
+  }
+  section:last-of-type{border-bottom:none;}
+
+  .section-title{
+    font-family:"Batang","Gungsuh","궁서",serif;
+    font-size:21px;
+    color:var(--terracotta);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:0 0 16px;
+    border-left:6px solid var(--gold);
+    padding-left:10px;
+  }
+  .section-title small{
+    font-family:"Dotum",sans-serif;
+    font-weight:normal;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+
+  /* profile */
+  .profile-grid{
+    display:grid;
+    grid-template-columns:190px 1fr;
+    gap:22px;
+    align-items:start;
+  }
+  @media (max-width:560px){ .profile-grid{grid-template-columns:1fr;justify-items:center;} }
+
+  .polaroid{
+    background:#fff;
+    padding:10px 10px 26px;
+    border:1px solid #d8cba3;
+    box-shadow:0 4px 14px rgba(0,0,0,0.25);
+    transform:rotate(-3deg);
+    width:170px;
+  }
+  .polaroid .frame{
+    width:100%;
+    aspect-ratio:3/4;
+    background:
+      radial-gradient(circle at 50% 34%, #fce7b8 0%, #f0c26b 42%, #cf8c3a 70%, #7a5327 100%);
+    position:relative;
+    overflow:hidden;
+    display:flex;align-items:flex-end;justify-content:center;
+  }
+  .polaroid svg{width:100%;height:70%;}
+  .polaroid figcaption{
+    text-align:center;
+    font-size:11px;
+    color:#6b5a3a;
+    margin-top:8px;
+    font-family:"Dotum",sans-serif;
+  }
+
+  table.info-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+  }
+  table.info-table th, table.info-table td{
+    text-align:left;
+    padding:7px 10px;
+    border:1px solid var(--gold);
+    vertical-align:top;
+  }
+  table.info-table th{
+    background:var(--cream-deep);
+    width:96px;
+    color:var(--wood-deep);
+    white-space:nowrap;
+    font-family:"Batang","Gungsuh",serif;
+  }
+  table.info-table td{background:#fffdf6;}
+
+  .motto{
+    margin-top:14px;
+    background:#fff8e4;
+    border:1px dashed var(--gold);
+    padding:10px 14px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+
+  .intro-text{font-size:15px;}
+  .intro-text p{margin:0 0 12px;}
+  .sign{
+    text-align:right;
+    font-family:"Batang","Gungsuh",serif;
+    color:var(--wood-deep);
+    font-size:15px;
+  }
+
+  /* trail / career */
+  .trail{
+    list-style:none;
+    margin:0;padding:0;
+    position:relative;
+    padding-left:26px;
+  }
+  .trail::before{
+    content:"";
+    position:absolute;
+    left:9px;top:6px;bottom:6px;
+    width:3px;
+    background:repeating-linear-gradient(var(--forest),var(--forest) 6px,transparent 6px,transparent 11px);
+  }
+  .trail li{
+    position:relative;
+    padding:0 0 20px 16px;
+  }
+  .trail li:last-child{padding-bottom:0;}
+  .trail li::before{
+    content:"🚩";
+    position:absolute;
+    left:-26px;top:-3px;
+    font-size:16px;
+  }
+  .trail li.summit::before{content:"⛰️";font-size:19px;left:-28px;top:-5px;}
+  .trail .stage{
+    font-size:11px;
+    color:var(--terracotta);
+    font-weight:bold;
+    letter-spacing:0.5px;
+  }
+  .trail .period{
+    font-family:"Consolas",monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .trail .place{
+    font-size:15px;
+    font-weight:bold;
+    color:var(--wood-deep);
+    margin:2px 0;
+  }
+  .trail .desc{font-size:13.5px;color:var(--ink-soft);}
+
+  /* honors board */
+  .board{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+  }
+  @media (max-width:560px){ .board{grid-template-columns:1fr;} }
+  .plaque{
+    background:linear-gradient(180deg,#fffaea,#f5e6bd);
+    border:2px solid var(--gold);
+    border-radius:4px;
+    padding:12px 14px;
+    box-shadow:inset 0 0 0 1px #fff;
+  }
+  .plaque h4{
+    margin:0 0 6px;
+    font-size:14px;
+    color:var(--forest);
+    display:flex;gap:6px;align-items:center;
+  }
+  .plaque p{margin:0;font-size:13px;color:var(--ink-soft);}
+
+  /* publications gallery */
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:14px;
+  }
+  .photo-card{
+    background:#fffdf6;
+    border:1px solid var(--wood-light);
+    box-shadow:2px 2px 0 var(--gold);
+    padding:12px;
+  }
+  .photo-card .tag{
+    display:inline-block;
+    background:var(--forest);
+    color:#fff;
+    font-size:11px;
+    padding:2px 7px;
+    margin-bottom:6px;
+    font-family:"Consolas",monospace;
+  }
+  .photo-card p{margin:0;font-size:13px;}
+  .photo-card .journal{color:var(--terracotta);font-size:12px;margin-top:6px;font-style:italic;}
+
+  /* media */
+  .media-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .media-list li{
+    display:flex;gap:10px;align-items:flex-start;
+    background:#fffdf6;border:1px solid var(--gold);padding:10px 12px;
+  }
+  .media-list .ico{font-size:20px;}
+  .media-list b{color:var(--wood-deep);}
+  .media-list span.d{color:var(--ink-soft);font-size:13px;}
+
+  /* guestbook */
+  .guestbook{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .guestbook li{
+    background:#fff;
+    border:1px solid #e3d3a3;
+    border-left:4px solid var(--forest-light);
+    padding:10px 14px;
+    font-size:13.5px;
+  }
+  .guestbook .who{
+    font-weight:bold;
+    color:var(--terracotta);
+    font-size:12.5px;
+  }
+  .guestbook .when{color:#a49877;font-size:11px;margin-left:6px;}
+
+  .quote-box{
+    text-align:center;
+    background:var(--forest);
+    color:var(--paper);
+    padding:20px;
+    font-family:"Batang","Gungsuh",serif;
+    font-size:16px;
+  }
+  .quote-box button{
+    margin-top:12px;
+    background:var(--gold);
+    border:2px solid var(--gold-bright);
+    color:var(--wood-deep);
+    font-weight:bold;
+    padding:6px 16px;
+    cursor:pointer;
+    font-family:"Dotum",sans-serif;
+    font-size:13px;
+  }
+  .quote-box button:hover, .quote-box button:focus-visible{background:var(--gold-bright);}
+
+  footer{
+    background:var(--wood-deep);
+    color:var(--cream);
+    text-align:center;
+    padding:22px 16px 26px;
+    font-size:12px;
+  }
+  .counter{
+    display:inline-flex;
+    gap:2px;
+    background:#000;
+    padding:6px 8px;
+    border:2px solid #444;
+    margin:10px 0;
+  }
+  .counter span{
+    color:#3dff6b;
+    font-family:"Consolas",monospace;
+    font-variant-numeric:tabular-nums;
+    font-size:18px;
+    width:14px;
+    text-align:center;
+  }
+  footer .note{color:#c9b48a;margin-top:8px;}
+  footer .music{margin-top:10px;color:var(--gold-bright);}
+</style>
+
+<div class="wrap">
+
+  <div class="ticker-bar">
+    <span class="ticker-track">🌸 방문해주셔서 진심으로 감사합니다 🌸 오늘도 안전산행 하세요 ⛰️ 본 홈페이지는 익스플로러 환경에 최적화 되어 있습니다 🍁 새로고침 대신 아래 버튼을 눌러보세요 ☀️ 배경음악은 마음속으로 재생해주시기 바랍니다 🎵 무단 캡처 시 도라지타령이 3배속으로 재생됩니다(농담입니다) 🌈</span>
+  </div>
+
+  <header>
+    <span class="ornament tl">🌼</span>
+    <span class="ornament tr">🍁</span>
+    <span class="ornament bl">🦋</span>
+    <span class="ornament br">☘️</span>
+    <h1 class="site-title"><span class="blink">♡</span> <span class="rainbow" data-rainbow>어서오세요 서재명의 산바람연구소</span> <span class="blink">♡</span></h1>
+    <p class="subtitle">대기과학과 산 사랑이 만나는 곳 · <b>서울대학교 지구환경과학부</b> 선임연구원</p>
+  </header>
+
+  <nav class="catmenu">
+    <a href="#profile">정회원 소개</a>
+    <a href="#intro">인사말</a>
+    <a href="#trail">등산코스(경력)</a>
+    <a href="#honors">명예의 전당</a>
+    <a href="#papers">논문 사진첩</a>
+    <a href="#media">방송출연</a>
+    <a href="#guestbook">방명록</a>
+  </nav>
+
+  <section id="profile">
+    <h2 class="section-title">📋 정회원 프로필 <small>MEMBER PROFILE</small></h2>
+    <div class="profile-grid">
+      <figure class="polaroid">
+        <div class="frame">
+          <svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="0,70 22,30 34,48 50,18 70,70" fill="#3f5c3f"/>
+            <polygon points="50,18 62,40 70,70 50,70 42,44" fill="#2e4830"/>
+            <circle cx="78" cy="16" r="9" fill="#f5c344"/>
+          </svg>
+        </div>
+        <figcaption>정회원 인증사진<br>(업로드 준비중 📷)</figcaption>
+      </figure>
+
+      <div>
+        <table class="info-table">
+          <tr><th>이 름</th><td>서재명 (Jaemyeong Mango Seo)</td></tr>
+          <tr><th>소 속</th><td>서울대학교 기후예측연구센터 / 지구환경과학부 — 선임연구원 (2026.8부터 연구교수)</td></tr>
+          <tr><th>전 공</th><td>응용수학 · 전산과학 · 지구유체역학</td></tr>
+          <tr><th>연락처</th><td>mangoseo@snu.ac.kr &nbsp;/&nbsp; j.mangoseo@gmail.com</td></tr>
+          <tr><th>취 미</th><td>등산, 계산(주로 종이 위에서), 가끔 원피스 정주행 🏴‍☠️</td></tr>
+        </table>
+        <p class="motto">☘️ <b>오늘의 좌우명</b> — "산은 오르는 것도 좋지만, 산이 만들어내는 바람을 계산하는 것도 그에 못지않게 재밌습니다."</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="intro">
+    <h2 class="section-title">✉️ 인사말 <small>GREETING</small></h2>
+    <div class="intro-text">
+      <p>안녕하세요~ 방문해 주셔서 정말 반갑습니다 ^^ 서재명입니다.</p>
+      <p>저는 서울대학교 지구환경과학부 및 기후예측연구센터에서 <b>비선형·다중스케일 대기 유체 현상</b>을 연구하고 있습니다. 조금 어렵게 들리실 수 있는데, 쉽게 말씀드리면 <b>"산을 넘는 바람이 왜 저렇게 부는지"</b>, <b>"구름과 비가 산 모양에 따라 어떻게 달라지는지"</b>, <b>"산불이 왜 저렇게 빠르게 번지는지"</b>를 수학과 컴퓨터 시뮬레이션, 그리고 요즘은 인공지능까지 동원해서 풀어내는 사람입니다 ㅎㅎ</p>
+      <p>산을 직접 오르는 것도 좋아하지만, 산이 대기에 만들어내는 파동(중력파)과 소용돌이를 계산하는 일도 그만큼 좋아합니다. 그래서 동료들은 저를 두고 "산에 진심인 사람"이라고 놀리곤 합니다 😅</p>
+      <p>서울대학교에서 대기과학으로 학·박사를 마치고, 독일 막스플랑크 기상연구소와 미국 로스알라모스 국립연구소에서 구름·산불 연구를 이어왔습니다. 요즘은 국가 기후예측시스템 개발과 AI 기반 기후모델 가속화에 힘을 보태고 있습니다.</p>
+      <p>느리더라도 한 걸음씩, 안전하게 올라가는 산행처럼 연구도 그렇게 해나가려 합니다. 편하게 둘러보시고 좋은 하루 되세요 🍁</p>
+      <p class="sign">— 서재명 드림 —</p>
+    </div>
+  </section>
+
+  <section id="trail">
+    <h2 class="section-title">🥾 나의 등산코스 <small>CAREER TRAIL</small></h2>
+    <ul class="trail">
+      <li>
+        <div class="stage">0부 능선 · 입산</div>
+        <div class="period">2009</div>
+        <div class="place">서울대학교 대기과학 학사</div>
+        <div class="desc">대기역학, 유체역학, 물리해양학 등을 배우며 산행(연구)의 기초 체력을 다짐.</div>
+      </li>
+      <li>
+        <div class="stage">2부 능선</div>
+        <div class="period">2018</div>
+        <div class="place">서울대학교 대기과학 박사 (지도교수: 백종진)</div>
+        <div class="desc">학위논문 「열적·지형적 강제 흐름과 대류의 역학 및 모델링」 — 성층 흐름, 중력파, 지형성 강수를 연구.</div>
+      </li>
+      <li>
+        <div class="stage">3부 능선</div>
+        <div class="period">2018.3 – 2019.7</div>
+        <div class="place">서울대학교 박사후연구원</div>
+      </li>
+      <li>
+        <div class="stage">5부 능선 · 해외 코스</div>
+        <div class="period">2019.7 – 2022.12</div>
+        <div class="place">독일 막스플랑크 기상연구소 박사후연구원</div>
+        <div class="desc">한랭풀(cold pool)과 대류 관측망 연구.</div>
+      </li>
+      <li>
+        <div class="stage">6부 능선</div>
+        <div class="period">2023.1 – 2023.6</div>
+        <div class="place">서울대학교 박사후연구원</div>
+      </li>
+      <li>
+        <div class="stage">8부 능선 · 해외 코스</div>
+        <div class="period">2023.7 – 2025.1</div>
+        <div class="place">미국 로스알라모스 국립연구소 박사후연구원</div>
+        <div class="desc">산불 확산의 물리 기반 모델링 연구.</div>
+      </li>
+      <li class="summit">
+        <div class="stage">정상 도착 🎉</div>
+        <div class="period">2025.4 – 현재</div>
+        <div class="place">서울대학교 지구환경과학부 / 기후예측연구센터 선임연구원 (2026.8부터 연구교수)</div>
+        <div class="desc">국가 기후예측시스템 개발 및 AI 기후 에뮬레이터 연구 중.</div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="honors">
+    <h2 class="section-title">🏅 명예의 전당 <small>RESEARCH HIGHLIGHTS</small></h2>
+    <div class="board">
+      <div class="plaque">
+        <h4>🌬️ 산이 만드는 파동</h4>
+        <p>지형과 대류에 의해 강제된 흐름, 중력파의 전파·반사, 운동량 수송에 대한 이론을 정립.</p>
+      </div>
+      <div class="plaque">
+        <h4>🌀 비선형 대류와 로렌즈 시스템</h4>
+        <p>고차원 로렌즈 시스템의 분기·카오스·동기화를 연구하고 예측가능성의 한계를 탐구.</p>
+      </div>
+      <div class="plaque">
+        <h4>🌍 기후모델 개발</h4>
+        <p>대기–해양–해빙 결합 기후모델의 물리과정 통합과 AI 기반 모델 에뮬레이션 연구.</p>
+      </div>
+      <div class="plaque">
+        <h4>🔥 산불 확산 물리 모델링</h4>
+        <p>경사, 바람, 식생 조건에 따른 산불 확산 거동을 고해상도 수치모델로 규명.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="papers">
+    <h2 class="section-title">📷 대표 논문 사진첩 <small>SELECTED PUBLICATIONS</small></h2>
+    <div class="gallery">
+      <div class="photo-card">
+        <span class="tag">제1호 · 2026</span>
+        <p>다중 대류셀이 유발하는 중력파 운동량 플럭스</p>
+        <div class="journal">Geoscience Letters, 13, 38</div>
+      </div>
+      <div class="photo-card">
+        <span class="tag">제2호 · 2026</span>
+        <p>경사도와 측풍 속도가 식생별 산불 확산 거동에 미치는 영향</p>
+        <div class="journal">Agricultural and Forest Meteorology, 383, 111141</div>
+      </div>
+      <div class="photo-card">
+        <span class="tag">제3호 · 2021</span>
+        <p>2차원 레일리-베나르 대류에서 일반화된 로렌즈 방정식과 DNS의 체계적 비교</p>
+        <div class="journal">Chaos, 31, 073119</div>
+      </div>
+      <div class="photo-card">
+        <span class="tag">제4호 · 2018</span>
+        <p>대류 강제 흐름에 대한 비정수압 효과: 전파·감쇠 중력파 모드 이론</p>
+        <div class="journal">Physics of Fluids, 30, 126604</div>
+      </div>
+      <div class="photo-card">
+        <span class="tag">제5호 · 2018</span>
+        <p>2층 정수압 대기에서의 지형-대류 흐름, 파동 반사, 중력파 운동량 플럭스</p>
+        <div class="journal">Tellus A, 70, 1–16</div>
+      </div>
+      <div class="photo-card">
+        <span class="tag">제6호 · 2017</span>
+        <p>역전된 도시 바람(urban breeze) 순환의 역학</p>
+        <div class="journal">Journal of the Atmospheric Sciences, 74, 1311–1320</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="media">
+    <h2 class="section-title">📺 TV에도 나온 우리 회원님 <small>PUBLIC ENGAGEMENT</small></h2>
+    <ul class="media-list">
+      <li>
+        <span class="ico">📡</span>
+        <div><b>Yep TV (기상청 공식 유튜브)</b> — "날씨: 오프 더 레코드" 게스트 출연 <span class="d">(2026, 2회)</span></div>
+      </li>
+      <li>
+        <span class="ico">📻</span>
+        <div><b>아리랑 라디오 #DailyK</b> — 기후변화·이상기후·산불 발생에 대한 생방송 인터뷰 <span class="d">(2025)</span></div>
+      </li>
+      <li>
+        <span class="ico">🎬</span>
+        <div><b>언리얼사이언스 (유튜브)</b> — "일기예보의 과학" <span class="d">(2023, 2회)</span> · "원피스 속 과학" <span class="d">(2024, 2회)</span></div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="guestbook">
+    <h2 class="section-title">📝 방명록 <small>GUESTBOOK</small></h2>
+    <ul class="guestbook">
+      <li><span class="who">산사랑63</span><span class="when">2026.08.02</span><br>교수님 라디오 인터뷰 잘 들었습니다~ 산불 얘기 들으니 산 다닐 때 더 조심해야겠더라고요 ^^ 항상 응원합니다!</li>
+      <li><span class="who">코스모스아짐</span><span class="when">2026.07.28</span><br>원피스 속 과학 편 완전 꿀잼이었어요 ㅋㅋㅋ 손주랑 같이 봤는데 손주가 더 좋아하네요~</li>
+      <li><span class="who">백두대간완주자</span><span class="when">2026.07.15</span><br>산이 만드는 바람을 계산하신다니... 저는 그냥 오르기만 했는데 부끄럽습니다 ㅎㅎ 좋은 연구 계속 부탁드려요</li>
+      <li><span class="who">무릎건강모임장</span><span class="when">2026.06.30</span><br>연구도 좋지만 건강 챙기시면서 하세요! 무릎은 한번 아프면 오래갑니다 ㅠㅠ 스트레칭 필수!!</li>
+      <li><span class="who">즐산인생</span><span class="when">2026.06.11</span><br>다음 정기모임 때 오시면 제가 커피 한잔 사드릴게요~ 산바람 이야기 더 듣고 싶습니다 ♡</li>
+      <li><span class="who">지나가던산꾼</span><span class="when">2026.05.20</span><br>홈페이지 감성 너무 좋네요 ㅎㅎ 오랜만에 옛날 생각나서 반가웠습니다. 늘 안전산행 하세요~!</li>
+    </ul>
+  </section>
+
+  <div class="quote-box">
+    <div id="quote">"산은 그 자리에 있고, 바람은 늘 새로 붑니다."</div>
+    <button type="button" id="quoteBtn">오늘의 명언 바꾸기 🔄</button>
+  </div>
+
+  <footer>
+    <div>총 방문자 수</div>
+    <div class="counter" id="counter"></div>
+    <div>Copyright(c) 2026 서재명. All rights reserved. 무단 복사 및 도용을 금합니다.</div>
+    <div class="note">본 페이지는 익스플로러 800×600 해상도에 최적화되어 있습니다 (농담입니다 ^^)</div>
+    <div class="music">🎵 배경음악: 마음의 소리 (재생중) 🎵</div>
+    <div class="note">mangoseo@snu.ac.kr · j.mangoseo@gmail.com</div>
+  </footer>
+</div>
+
+<script>
+  (function(){
+    var colors = ['#ffb703','#fb8500','#e63946','#2a9d8f','#3a86ff','#8338ec','#43aa8b'];
+    document.querySelectorAll('[data-rainbow]').forEach(function(el){
+      var text = el.textContent;
+      el.textContent = '';
+      var i = 0;
+      for (var ch of text){
+        var span = document.createElement('span');
+        span.textContent = ch;
+        if (ch !== ' '){
+          span.style.color = colors[i % colors.length];
+          i++;
+        }
+        el.appendChild(span);
+      }
+    });
+  })();
+
+  (function(){
+    var quotes = [
+      '"산은 그 자리에 있고, 바람은 늘 새로 붑니다."',
+      '"오르막이 있으면 내리막도 있고, 논문도 리비전이 있습니다."',
+      '"안전산행, 안전연구가 제일입니다."',
+      '"정상에서 보는 풍경도 좋지만, 정상까지 가는 길의 데이터도 소중합니다."',
+      '"바람은 산을 넘고, 저는 그 바람을 방정식으로 넘습니다."',
+      '"오늘도 무사히, 내일도 무사히."'
+    ];
+    var idx = 0;
+    var el = document.getElementById('quote');
+    document.getElementById('quoteBtn').addEventListener('click', function(){
+      idx = (idx + 1) % quotes.length;
+      el.textContent = quotes[idx];
+    });
+  })();
+
+  (function(){
+    var base = 15482;
+    var key = 'sanbaram-visits';
+    var visits = parseInt(localStorage.getItem(key) || '0', 10) + 1;
+    localStorage.setItem(key, String(visits));
+    var total = String(base + visits).padStart(7, '0');
+    var box = document.getElementById('counter');
+    total.split('').forEach(function(d){
+      var s = document.createElement('span');
+      s.textContent = d;
+      box.appendChild(s);
+    });
+  })();
+</script>
